@@ -1,0 +1,33 @@
+﻿========================================
+Network Traffic Simulation: Explain Run
+========================================
+
+STEP 1: ODE MODEL (Time-Series Load)
+ - Node A maximum load: 1.20 pkts/s at time = 9.07h
+ - Node B maximum load: 1.33 pkts/s at time = 9.52h
+ - Node C maximum load: 2.10 pkts/s at time = 19.05h
+
+Explanation: Node C has the highest peak load, so it is the most congestion-prone node.
+The ODE model correctly predicts these capacity bottlenecks based on the arrival rate spikes vs processing capabilities.
+
+STEP 2: SPATIAL DENSITY RHO AND INTEGRAL D
+ - Total integrated density D = 78.75
+
+Explanation: D describes the total cumulative traffic 'volume' across the entire network space-time window.
+
+STEP 3: VECTOR CALCULUS (Snapshots at 4:00 AM and 10:00 AM)
+
+  => Processing condition: Off-Peak (4:00 AM)
+     - Flux of packets across boundary x=1: -0.1391
+     Explanation: The off-peak density is low and almost uniform, indicating extremely light traffic and no local pressure points.
+
+  => Processing condition: Morning Peak (10:00 AM)
+     - Flux of packets across boundary x=1: -0.3245
+     Explanation: Positive divergence near nodes during peak hours indicates dangerous packet accumulation (congestion) radiating outward.
+
+Explanation: Flux across x=1 is much larger in magnitude at 10:00 AM (-0.3245) than at 4:00 AM (-0.1391), showing strong traffic migrating across the middle of the network during morning rush hour.
+
+========================================
+Explain Run Complete! All simulation metrics calculated and explainers printed.
+Check figures/ for the updated mathematical plots.
+========================================
